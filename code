@@ -1,0 +1,50 @@
+// HC-SR04 Ultrasonic Distance Sensor
+// TRIG = D10
+// ECHO = D11
+
+const int trigPin = 10;
+const int echoPin = 11;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+
+  Serial.println("================================");
+  Serial.println("     ULTRASONIC DISTANCE TEST");
+  Serial.println("================================");
+  Serial.println("Detection range: 50 mm or less");
+  Serial.println();
+}
+
+void loop() {
+
+  // Send ultrasonic pulse
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  // Measure the echo
+  long duration = pulseIn(echoPin, HIGH);
+
+  // Convert the echo time to millimeters
+  float distanceMM = duration * 0.343 / 2.0;
+
+  // Display distance
+  Serial.print("Distance: ");
+  Serial.print(distanceMM, 1);
+  Serial.print(" mm");
+
+  // Detect object at 50 mm or closer
+  if (distanceMM > 0 && distanceMM <= 50) {
+    Serial.print("   <<< OBJECT DETECTED >>>");
+  }
+
+  Serial.println();
+
+  delay(100);
+}
